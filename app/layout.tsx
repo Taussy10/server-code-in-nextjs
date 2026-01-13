@@ -24,9 +24,10 @@ export default function RootLayout({
 }>) {
   return (
     <html 
-    suppressHydrationWarning={false}
+  
     lang="en">
       <body
+        suppressHydrationWarning={false}
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
