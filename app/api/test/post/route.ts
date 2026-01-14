@@ -33,11 +33,11 @@ export async function POST(request: Request) {
   // json() method converts data into JSON so that we can use it
   // Also “I expect that client will send data in the JSON
   // so, you have to send data(from client/http-client(Postman)) in JSON formatelse face error
-  console.log("REQUEST", request)
+  // console.log("REQUEST", request);
   // console.log("BODY STREAM:", request.body)
 
   const data = await request.json();
- console.log("DATA", data)
+  // console.log("DATA", data);
   //  now create data that will be stored in the DB
   // jo bhi data aayega add it in new data
   const newUser = { id: data.id, name: data.name };
@@ -83,7 +83,7 @@ export async function GET() {
   });
 }
 
-// Diff between them: 
+// Diff between them:
 // POST → reads data from request.body
 
 // GET → reads data from server memory / database
