@@ -45,10 +45,8 @@ export async function POST(request: Request) {
   // Now store the data
   localDb.push(newUser);
 
-  //  data from client will come as server
-  // Now whole world knows that if we want to send something on server
-  // than data should be in JSON
-  // so,let's convert it into JSON so use JSON method
+  // Firstly in javascript/web data is transfered into JSON so, by this server wants to send response to client
+  // so, have to convert JS object(that we stored in localDb) to JSON
   return new Response(JSON.stringify(newUser), {
     // for creating something on server have to use 201 status code
     status: 201,

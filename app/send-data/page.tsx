@@ -84,7 +84,7 @@ Move out params using use routerHook
 </button>
 
 <button
-onClick={() => router.push("profile/123?name=query&id=useRouter") }
+onClick={() => router.push("profile/123?name=query&userId=useRouter") }
 >
 Move out queries using useRouter hook 
 </button>

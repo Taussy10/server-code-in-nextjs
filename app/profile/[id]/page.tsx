@@ -1,7 +1,8 @@
-'use client'
-import { useSearchParams, useParams } from "next/navigation"
+"use client";
+import { useSearchParams, useParams } from "next/navigation";
 
- {/* 
+{
+  /* 
  1. We send the data 
  2. It's time to recive data 
   btw it will work for all types of pages not just dynamic pages
@@ -41,40 +42,32 @@ one more thing the way we used to do in NextJS you can't pass props like ReactJS
 ❌ You can’t directly pass props between pages.
 basically every page is diff entity jiska kisi se kuchh lena dena nahi hai ! but in React we had concept of parent-child relationship
 
-  */}
- 
-// params is in object so we can destructure it 
-  // one more thing that you know we are working in server by default 
-  // nextJS executes on server so they will send promise so await them 
-
-  // {params, searchParams}
-const Id = () => {
-  // intialize the hook
-  const params = useParams()
- const searchParams = useSearchParams()
-
-//  now get the queries
-const name = searchParams.get("name")
-
-
-console.log("params", params.id)
-// what's id ? [id] this one 
-console.log("searchParams", name)
-
-// console.log("hello")
-  // Params for accepting params
-  // searchParams for accepting queries 
-  //  const h = await params
-  //  const s = await searchParams
-  // // console.log("params", params)
-  // console.log("h", h)
-  // // console.log("SearchParams", searchParams)
-  // console.log("s", s)
-  return (
-    <div>
-        Hello, from dynamic page
-    </div>
-  )
+  */
 }
 
-export default Id
+// params is in object so we can destructure it
+// one more thing that you know we are working in server by default
+// nextJS executes on server so they will send promise so await them
+
+// You can use server params/searchParams also ,but use them when you don't
+// have interaction also go with server side then if needed then go with client side
+
+// {params, searchParams}
+const Id = () => {
+  // intialize the hook
+  const params = useParams();
+  const searchParams = useSearchParams();
+
+  //  now get the queries
+  const name = searchParams.get("name");
+  const id = searchParams.get("userId");
+
+  console.log("params", params.id);
+  // what's id ? [id] this one
+  console.log("searchParams", name);
+  console.log("searchParams", id);
+
+  return <div>Hello, from dynamic page</div>;
+};
+
+export default Id;
