@@ -1,11 +1,16 @@
 'use client'
 import Link from "next/link"
+
 // Diff between 
 // import {useRouter} from "next/router"
 import { useRouter } from "next/navigation"
 
 // In pages router we use "next/router and in app router we use next/navigation library"
 
+// Do you know what we do ? send data from a page to another page in the URL 
+// just like we used to send data using props 
+// nothing but just sending data that's it 
+ 
 const SendData = () => {
   // initialize the router or store the router function in the variable
 const router = useRouter()
@@ -30,6 +35,11 @@ We have two methods
 1. params aka path segements
 2. queries in key-value pairs
 
+Most important thing: if you created dynamic route then it's compulsory 
+to send params, why ? cause you know that /profile will go profile page
+but profile/12 will go to dynamic route and dynmic route can keep changing 
+btw id = 12
+btw /profile/<SOMETHING HERE> is dynamic route not profile/
 
 */}
 
@@ -74,7 +84,7 @@ Move out params using use routerHook
 </button>
 
 <button
-onClick={() => router.push("profile/?id=1&name=tausif") }
+onClick={() => router.push("profile/123?name=query&id=useRouter") }
 >
 Move out queries using useRouter hook 
 </button>
