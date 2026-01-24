@@ -26,12 +26,12 @@ export default function NavLinks() {
   // return the current path: /dashboard
   // gonna use it for telling user that you are on this page: basically toggling so gonna use clsx library
   const pathname = usePathname()
-  console.log("Pathname :", pathname);
+  // console.log("Pathname :", pathname);
 
   return (
     <>
       {links.map((link) => {
-        console.log("link :", link)
+        // console.log("link :", link)
         const LinkIcon = link.icon;
         return (
           <Link

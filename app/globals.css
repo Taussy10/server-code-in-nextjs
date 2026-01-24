@@ -26,3 +26,12 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+h1{
+  color: black;
+}
+h2{
+  color: black;
+}
+h3{
+  color: black;
+}
