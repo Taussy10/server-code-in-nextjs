@@ -164,7 +164,10 @@ Analogy: Just like in a shop same items are put in same shelf so, that we can ea
 
  So every optimization in Next.js answers one of these questions:
 
-dfsfSo, if you are "/" page it will only load "/" page code not whole website code, that for later
+So, if you are "/" page then NextJS will only load "/" page code not whole website code, that for later
+this is th reason when we navigate between pages we see refersh only that page not full website
+
+It splits code based on route: Splitting code by routes means that pages become isolated. If a certain page throws an error, the rest of the application will still work.
 
 “If this component doesn’t need clicks, state, or browser APIs…
 then run it on the server. and just send HTML code that's it
@@ -195,4 +198,13 @@ So:
 1. Fonts load early
 2. No layout shift
 3. No extra network calls
+
+
+Optimize Links: yeah, so that it redirects properly
+we use next/link so, that you navigatio to between the pages without seeing a full refersh
+only refersh what needed
+Next.js automatically prefetches the code for the linked route in the background. By the time the user clicks the link, the code for the destination page will already be loaded in the background, and this is what makes the page transition near-instant!
+that's the reason you see url of next page
+
+ 
    -->
