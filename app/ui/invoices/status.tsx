@@ -5,6 +5,9 @@ const InvoiceStatus = ({status}: {status:string}) => {
 return(
     <div>
     <span
+    // Class name takes an clsx function that takes 2 values:
+    // 1. global CSS
+    // 2. conditional code
     className={clsx(
         // Global styles that you want on component no matter what
         'inline-flex items-center rounded-full px-2 py-1 text-sm',

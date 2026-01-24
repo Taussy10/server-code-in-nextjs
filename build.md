@@ -145,3 +145,53 @@ In short: browser remember who you are and give the data , but server server cac
   # clsx library to toggle class name 
   > Sometimes you want to show diff color of button based on purchased 
   > use clsx package for that 
+
+  # Optimize Fonts and Images
+  <!-- Firstly In NextJS we always talk about optimizing code, fonts, images etc etc ,but what do you mean by optimization ?
+
+ leave what does optimization needs  
+  before that why do we need to optimize ?
+  Before NextJS: you write code and deploy it but but
+  > It loads slowly
+  > It uses too much data
+  > Website feels laggy
+  > Mobile user suffers cause mobile has small CPU so, can't load website
+
+So, we need to do something with code,fonts and images so that it smoothly runs on mobile phones + low end CPUs
+Optimization means: devlivering the work, less time and less data(energy);
+
+Analogy: Just like in a shop same items are put in same shelf so, that we can easily find the items = optimization
+
+ So every optimization in Next.js answers one of these questions:
+
+> Can we send less code? Why send what the user won’t use?”
+So, if you are "/" page it will only load "/" page code not whole website code, that for later
+
+“If this component doesn’t need clicks, state, or browser APIs…
+then run it on the server. and just send HTML code that's it
+
+
+> Can we send it later? It sends not needed thing later 
+> Can we avoid doing same work again?
+> Can we make the browser do less effort?
+> Can we make the server do less effort?
+
+Image: use Image component that
+1. Resize image as per device 
+2. Converts to moder formats(WebP): less mb of image
+3. Loads only when visble 
+
+
+
+Fonts: NextJS uses next/font
+
+It does:
+1. Downloads fonts at build time
+2. Self-hosts them
+3.Injects them smartly
+
+So:
+1. Fonts load early
+2. No layout shift
+3. No extra network calls
+   -->
