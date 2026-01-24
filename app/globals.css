@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* You can import global.css in any component in your application, 
+but it's usually good practice to add it in RootLayout of your app */
 :root {
   --background: #ffffff;
   --foreground: #171717;

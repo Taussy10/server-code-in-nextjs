@@ -26,7 +26,8 @@ Protected route by auth: "/dashboard"
 
 <!-- 
 > What does Mutate data using RSA means ? :
-Imagine a page showing posts of users, like count , user profile 
+> Firstly Problem: 
+Imagine a page showing posts of users, like counts , user profile 
 What if a user comes and like the post then what will happen ? Like count will increase 
 So, what really happened ? data changed , 
 but what happening on server ? When user liked the post then on server old data disappeared and new data appears.   
@@ -40,14 +41,14 @@ In apps we deal with data in two way:
 > changing the data is called mutation 
 
 > In NextJS we mutate data using RSA 
-Before RSA;
+Before RSA:
 1. User has to click on like bttton 
 2. then browser will send request to server(for that have to create API route)
 3. then server will send response 
 4. then Client will fetches the response 
 5. then process it and show on UI that +1 like on a post 
 
-but why to do a lot of work ? instead let the server do all the things , why ? increase the loading and site becomes fast etc.. 
+but why to do a lot of work ? instead let the server do all the things , why ? it decreases the loading time and site becomes fast etc.. 
 so, NextJS created RSA that enables server to mutate data on server itself.
 
 > Revalidate the nextJS catche means ?
@@ -110,7 +111,7 @@ btw in production whose server
 
 
 
-> No let's learn Cache in NextJS
+> Now let's learn Cache in NextJS
 > Firstly NextJS is obsesed with performance of website: it wants that user shouldn't have to wait a single milisecond to load/reload a website 
 
 > So, what it does: it caches(stores the data)
@@ -135,3 +136,8 @@ On cient side(broweser):  Stores user specfic data(password) for user-work(so th
 In short: browser remember who you are and give the data , but server server cache remember what the page looks like then renders it
 
   -->
+
+  # There are two ways to style in NextJS: 
+  > 1.  Tailwind CSS
+  > 2.  CSS modules: Basically writing locally scope CSS which means 
+  Create a CSS-file(home.module.css) for any page('/home') then write your CSS just like we used to do in html-css-js by .body{ CSS }
