@@ -141,3 +141,7 @@ In short: browser remember who you are and give the data , but server server cac
   > 1.  Tailwind CSS
   > 2.  CSS modules: Basically writing locally scope CSS which means 
   Create a CSS-file(home.module.css) for any page('/home') then write your CSS just like we used to do in html-css-js by .body{ CSS }
+
+  # clsx library to toggle class name 
+  > Sometimes you want to show diff color of button based on purchased 
+  > use clsx package for that 
