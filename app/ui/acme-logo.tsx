@@ -1,14 +1,12 @@
-import { Globe2Icon } from 'lucide-react';
-// import { lusitana } from '@/app/ui/fonts';
-
+import { lusitana } from './font';
+import {Globe} from 'lucide-react'
 export default function AcmeLogo() {
   return (
     <div
-    // ${lusitana.className}
       className={` flex flex-row items-center leading-none text-white`}
     >
-      <Globe2Icon className="h-12 w-12 rotate-[15deg]" />
-      <p className="text-[44px]">Acme</p>
+        <Globe  className='rotate-15' size={30}   />
+      <p className={`${lusitana.className} h-12 w-12  text-[44px]`}>Acme</p>
     </div>
   );
 }

@@ -164,8 +164,7 @@ Analogy: Just like in a shop same items are put in same shelf so, that we can ea
 
  So every optimization in Next.js answers one of these questions:
 
-> Can we send less code? Why send what the user won’t use?”
-So, if you are "/" page it will only load "/" page code not whole website code, that for later
+dfsfSo, if you are "/" page it will only load "/" page code not whole website code, that for later
 
 “If this component doesn’t need clicks, state, or browser APIs…
 then run it on the server. and just send HTML code that's it
@@ -178,8 +177,10 @@ then run it on the server. and just send HTML code that's it
 
 Image: use Image component that
 1. Resize image as per device 
-2. Converts to moder formats(WebP): less mb of image
+2. Converts to moder formats(WebP and AVIF): less mb of image
 3. Loads only when visble 
+4. Prevent layout shift as the images load.
+
 
 
 
