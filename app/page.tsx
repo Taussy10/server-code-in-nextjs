@@ -3,7 +3,7 @@ import AcmeLogo from "@/app/ui/acme-logo";
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import styles from "@/app/ui/home.module.css";
-import InvoiceStatus from "./ui/invoices/status";
+import InvoiceStatus from "./status/status";
 import { lusitana } from "./ui/font";
 
 {
