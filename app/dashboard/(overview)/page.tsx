@@ -3,16 +3,13 @@ import RevenueChart from '@/app/ui/dashboard/revenue-chart';
 import LatestInvoices from '@/app/ui/dashboard/latest-invoices';
 import { lusitana } from '@/app/ui/font';
 import { fetchCardData, fetchCustomers, fetchFilteredCustomers, fetchInvoiceById, fetchInvoicesPages, fetchLatestInvoices, fetchRevenue } from '../../lib/data';
+import { Suspense } from 'react';
+ import {  LatestInvoicesSkeleton } from '@/app/ui/dashboard/skeleton';
 
- 
 export default async function DashboardPage() {
 
-
-
-
-
   const revenue = await fetchRevenue()
-  const latestInvoices = await fetchLatestInvoices()
+  // const latestInvoices = await fetchLatestInvoices()
   // whatever value will be returned I did destrcuture them to use each value one by one
   // otherwise had to cardData.numberOfCustomers
 
@@ -40,8 +37,12 @@ export default async function DashboardPage() {
         />
       </div>
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-8">
-        <RevenueChart revenue={revenue}  />
-        <LatestInvoices latestInvoices={latestInvoices} />
+        <RevenueChart  />
+
+        <Suspense fallback={<LatestInvoicesSkeleton/>}>
+        <LatestInvoices />
+        </Suspense>
+
       </div>
     </main>
   );

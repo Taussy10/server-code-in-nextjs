@@ -4,7 +4,14 @@ import Image from 'next/image';
 import { lusitana } from '@/app/ui/font';
 import { fetchLatestInvoices } from '@/app/lib/data';
 
+
+// Streaming component: what if server response of latestinvoice data is slow  
+
 export default async function LatestInvoices() {
+  // Fetch data inside component not the the page for Streaming Component 
+  // btw If you want to use Streaming Component then you must remove the loading.tsx cause it 
+  // blocks whole page but we want only that specific component
+  // so, remove loading.tsx and it will work perfectly
   const latestInvoices = await fetchLatestInvoices();
 
   return (
