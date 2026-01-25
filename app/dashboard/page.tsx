@@ -6,9 +6,11 @@ import { fetchCardData, fetchCustomers, fetchFilteredCustomers, fetchInvoiceById
 
  
 export default async function DashboardPage() {
-  // You might that it works fine we are fetching everything
-  // but problem is that we are fetching one by one - you know naa JS 
-  // code executes line by line so, each request blocks the next one -till
+
+
+
+
+
   const revenue = await fetchRevenue()
   const latestInvoices = await fetchLatestInvoices()
   // whatever value will be returned I did destrcuture them to use each value one by one

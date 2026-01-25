@@ -4,7 +4,7 @@ import React from "react"
 
 // Render all the cotnent inside dashboard folder and share UIs in all under the /dashboard page 
 // for creating shared layout among many pages 
-const Layout = ({children}: {children: React.ReactNode}) => {
+const DashboardLayout = ({children}: {children: React.ReactNode}) => {
     return(
         <div className="flex h-screen bg-white flex-col md:flex-row md:overflow-hidden">
         <div className="w-full flex-none md:w-64">
@@ -15,4 +15,4 @@ const Layout = ({children}: {children: React.ReactNode}) => {
     )
 }
 
-export default Layout
+export default DashboardLayout
