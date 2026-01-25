@@ -4,7 +4,7 @@ import LatestInvoices from '@/app/ui/dashboard/latest-invoices';
 import { lusitana } from '@/app/ui/font';
 import { fetchCardData, fetchCustomers, fetchFilteredCustomers, fetchInvoiceById, fetchInvoicesPages, fetchLatestInvoices, fetchRevenue } from '../../lib/data';
 import { Suspense } from 'react';
- import {  LatestInvoicesSkeleton } from '@/app/ui/dashboard/skeleton';
+ import {  LatestInvoicesSkeleton } from '@/app/ui/skeleton';
 
 export default async function DashboardPage() {
 

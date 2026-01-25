@@ -1,4 +1,4 @@
-import DashboardSkeleton from "../../ui/dashboard/skeleton"
+import DashboardSkeleton from "../../ui/skeleton"
 // loading.tsx is special file that allows you to create suspense page
 
 // but why does SideNav didn't hide ? cause it is in a layout,
