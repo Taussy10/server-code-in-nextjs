@@ -35,19 +35,15 @@ We have two methods
 1. params aka path segements
 2. queries in key-value pairs
 
-Most important thing: if you created dynamic route then it's compulsory 
-to send params, why ? cause you know that /profile will go profile page
-but profile/12 will go to dynamic route and dynmic route can keep changing 
-btw id = 12
+Most important thing: /products/shoes?color=red&size=xl
+products: page 
+shoes: dynamic page ( that most probably list down all the shoes)
+color: red (query params)
+size: xl (query params)
 btw /profile/<SOMETHING HERE> is dynamic route not profile/
 
 */}
 
-{/* 
-
-
-
-*/}
 <div className=" flex  flex-col">
     {/* Sending params using Link component */}
   <Link href={"profile/tausif"}> Move out params using Link component </Link>    
@@ -77,13 +73,19 @@ btw /profile/<SOMETHING HERE> is dynamic route not profile/
 {/* Route methods */}
 <button
 
-// When we have to call(fn()) the function then have to use arrow function ... why ? cause internal reason that I forget maybe due to how does funciton executes
+// When we have to call(fn()) the function then have to use arrow function ... why ?
+//  cause internal reason that I forget maybe due to how does funciton executes
+
 onClick={() => router.push("profile/123") }
 >
 Move out params using use routerHook
 </button>
 
 <button
+// why are we use params ? 123 ? cause we wanna show in dyanmic(id) page
+// It's not compulsory to send query + params but if you are sending on dynamic page then you have to write in URL 
+
+
 onClick={() => router.push("profile/123?name=query&userId=useRouter") }
 >
 Move out queries using useRouter hook 

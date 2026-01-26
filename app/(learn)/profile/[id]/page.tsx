@@ -55,7 +55,16 @@ basically every page is diff entity jiska kisi se kuchh lena dena nahi hai ! but
 // {params, searchParams}
 const Id = () => {
   // intialize the hook
+  // params are used for getting params out of URL 
   const params = useParams();
+  // searchParams are use for getting queries aka searchParms out of URL 
+
+  // btw in dev tools you will get only size props not other props 
+  // cause they are hidden and why hidden ? It's a feature(emmurablity)
+  // and size props is emmurable so , you can see it
+  // to see value you can do this: searchParams.toString() or use get props
+
+
   const searchParams = useSearchParams();
 
   //  now get the queries
