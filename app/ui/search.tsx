@@ -49,7 +49,8 @@ export default function Search({ placeholder }: { placeholder: string }) {
 
     }
     ,
-    1000
+    1000,
+    
   )
 
 
