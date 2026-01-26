@@ -64,8 +64,9 @@ export default async function InvoicesTable({
                 ))) : (<div className='  min-h-screen  flex  items-center justify-center'>  <h1 className=' text-black text-4xl font-bold'>No Data</h1></div>)}
           </div>
             {/* This is Table container and on mobile we want to hide it */}
-          {/* So, by default hidden  */}
-          <table className="  min-w-full text-gray-900  ">
+          {/* So, by default hidden , yeah, we build mobile first responsive which means
+          pehle mobile ke liye then desktop ke liye */}
+          <table className="  hidden min-w-full text-gray-900  ">
             <thead className="rounded-lg text-left text-sm font-normal">
               <tr>
                 <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
