@@ -28,10 +28,12 @@ export default async function InvoicesPage({ searchParams }: {
   const currentPage = Number(params.page) || 1;
 // console.log("SearchParams :", params.page);
 
-// takes an query
+// console.log("Value from invoices.tsx :", params, query , currentPage)
+console.log("QUery: :", query)
+
+// This takes query
 const totalPages = await fetchInvoicesPages(query)
 
-  console.log("Value from invoices.tsx :", params, query , currentPage)
 
   return (
     <div className="w-full">

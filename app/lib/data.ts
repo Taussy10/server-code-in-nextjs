@@ -8,6 +8,7 @@ import {
   Revenue,
 } from './definitions';
 import { formatCurrency } from './utils';
+import { count } from 'console';
 
 const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
 
@@ -93,6 +94,10 @@ export async function fetchFilteredInvoices(
   query: string,
   currentPage: number,
 ) {
+  // Let's say page-1: offset = (1-1)*6 = offset = 0
+  // so, items will be fetched from 0 till 6 items cause of this code:
+  // LIMIT ${ITEMS_PER_PAGE} OFFSET ${offset}
+
   const offset = (currentPage - 1) * ITEMS_PER_PAGE;
 
   try {
@@ -127,6 +132,12 @@ export async function fetchFilteredInvoices(
 // For fetching all the pages
 export async function fetchInvoicesPages(query: string) {
   try {
+    // the count variable will store the the number and returns the total number
+   
+    // I've a question: this fetchInvoicesPages function will only work when we search something 
+    // then what if we don't search anyting ? then it will be '' string then how will it count number of pages ? 
+    // The query uses  ${`%${query}%`} so, if it's empty string then: %% means match to all.
+    // so, it will fetch all the items and show count = 26  
     const data = await sql`SELECT COUNT(*)
     FROM invoices
     JOIN customers ON invoices.customer_id = customers.id
@@ -137,8 +148,15 @@ export async function fetchInvoicesPages(query: string) {
       invoices.date::text ILIKE ${`%${query}%`} OR
       invoices.status ILIKE ${`%${query}%`}
   `;
-
+ // Result(1) [ { count: '26' } ]
+    console.log("COUNT :",data);
+  
+    // the data[0].count will be in string so have to convert in numbers 
+    // value of Items_PER_PAGE = 6 
+    // so, totalPages have to create = 26/6 = 5 pages 
+    // btw on 5th page 2 data 
     const totalPages = Math.ceil(Number(data[0].count) / ITEMS_PER_PAGE);
+    // return the total pages so, we can use it later
     return totalPages;
   } catch (error) {
     console.error('Database Error:', error);

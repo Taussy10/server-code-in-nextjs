@@ -11,7 +11,9 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   // NOTE: Uncomment this code in Chapter 10
+  // Reads the page number from query if empty string(for 0) then give it one 
   const currentPage = Number(searchParams.get('page')) || 1;
+
   const createPageURL = (pageNumber: number | string) => {
     const params = new URLSearchParams(searchParams);
     params.set('page', pageNumber.toString());
