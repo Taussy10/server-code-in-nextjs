@@ -87,6 +87,7 @@ export async function fetchCardData() {
   }
 }
 
+// Fetch only 6 item(invoices) per page
 const ITEMS_PER_PAGE = 6;
 export async function fetchFilteredInvoices(
   query: string,
@@ -123,6 +124,7 @@ export async function fetchFilteredInvoices(
   }
 }
 
+// For fetching all the pages
 export async function fetchInvoicesPages(query: string) {
   try {
     const data = await sql`SELECT COUNT(*)

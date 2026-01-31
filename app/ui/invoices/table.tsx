@@ -12,11 +12,12 @@ export default async function InvoicesTable({
   currentPage: number;
 }) {
   const invoices = await fetchFilteredInvoices(query, currentPage);
- console.log("LENTH :",invoices.length);
- 
+  // the number of invoices you will get 
+  // console.log("LENTH from table.tsx :", invoices.length);
 
-// On Desktop: it should show table 
-// On Mobile: it should show Cards 
+
+  // On Desktop: it should show table 
+  // On Mobile: it should show Cards 
   return (
     <div className="mt-6 flow-root">
       <div className="inline-block min-w-full align-middle">
@@ -25,7 +26,7 @@ export default async function InvoicesTable({
           {/* If width is more than 768 pixel then hide it  */}
           <div className=" md:hidden">
             {
-              invoices.length> 0 ? (
+              invoices.length > 0 ? (
                 invoices?.map((invoice) => (
 
                   <div
@@ -63,10 +64,13 @@ export default async function InvoicesTable({
                   </div>
                 ))) : (<div className='  min-h-screen  flex  items-center justify-center'>  <h1 className=' text-black text-4xl font-bold'>No Data</h1></div>)}
           </div>
-            {/* This is Table container and on mobile we want to hide it */}
+          {/* This is Table container and on mobile we want to hide it */}
           {/* So, by default hidden , yeah, we build mobile first responsive which means
-          pehle mobile ke liye then desktop ke liye */}
-          <table className="  hidden min-w-full text-gray-900  ">
+          pehle mobile ke liye then desktop ke liye
+          hidden: hide everywhere
+          md:table: show as table on desktop 
+          */}
+          <table className="  hidden min-w-full text-gray-900 md:table  ">
             <thead className="rounded-lg text-left text-sm font-normal">
               <tr>
                 <th scope="col" className="px-4 py-5 font-medium sm:pl-6">

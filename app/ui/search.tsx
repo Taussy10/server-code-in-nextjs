@@ -27,6 +27,9 @@ export default function Search({ placeholder }: { placeholder: string }) {
       console.log("TERM :", term);
 
       const params = new URLSearchParams(searchParams)
+      // in the page we set the query: page=1
+      params.set('page', '1');
+
       // if I get any text from searchInput then 
       if (term) {
         // for modifying params it the URL key:query and value:term 
@@ -50,7 +53,7 @@ export default function Search({ placeholder }: { placeholder: string }) {
     }
     ,
     1000,
-    
+
   )
 
 

@@ -5,22 +5,31 @@ import { CreateInvoice } from '@/app/ui/invoices/buttons';
 import { lusitana } from '@/app/ui/font';
 import { InvoicesTableSkeleton } from '@/app/ui/skeleton';
 import { Suspense } from 'react';
-
+import { fetchInvoicesPages } from '@/app/lib/data';
 
 
 // You have to write props in curlies then write by color(:) write your types
 
 export default async function InvoicesPage({ searchParams }: {
   searchParams: Promise<{
+    // query is page the thing you search in input 
     query: string;
+    // the page number
     page: string;
+    // current page is the current page number
   }>
 }) 
 
 {
+  
   const params = await searchParams;
   const query = params.query || ''
-  const currentPage = Number(searchParams?.page) || 1;
+  // if didn't get param.page then will get 1
+  const currentPage = Number(params.page) || 1;
+// console.log("SearchParams :", params.page);
+
+// takes an query
+const totalPages = await fetchInvoicesPages(query)
 
   console.log("Value from invoices.tsx :", params, query , currentPage)
 
@@ -34,10 +43,11 @@ export default async function InvoicesPage({ searchParams }: {
         <CreateInvoice />
       </div>
       <Suspense key={query + currentPage} fallback={<InvoicesTableSkeleton />}>
+      {/* pass the query and current page */}
         <Table query={query} currentPage={currentPage} />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">
-        {/* <Pagination totalPages={totalPages} /> */}
+        <Pagination totalPages={totalPages} />
       </div>
     </div>
   );
