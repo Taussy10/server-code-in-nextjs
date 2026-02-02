@@ -38,7 +38,8 @@ export default function Search({ placeholder }: { placeholder: string }) {
         // for removing key and by that value will remove
         params.delete('query')
       }
-      // Now we are changing the URL so, that we can adding the query too 
+      // Now we are replacing(from /footbar to /footbar?query=term btw we don't remove the URL then add the URL )
+      //  the URL so, that we can adding the query too 
       // get the currentpath name then add query that's it: 'dashboard/invoice'
       // saved inside the param.set() then replace with old URL(without any query): query=term
       // This is how you replace URL with reloading the page called client side navigation

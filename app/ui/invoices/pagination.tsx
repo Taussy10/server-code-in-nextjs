@@ -10,17 +10,23 @@ import { useSearchParams,  usePathname } from 'next/navigation';
 export default function Pagination({ totalPages }: { totalPages: number }) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  console.log("SEARCH PARAMS :",searchParams.get('page'));
+  
   // NOTE: Uncomment this code in Chapter 10
   // Reads the page number from query if empty string(for 0) then give it one 
   const currentPage = Number(searchParams.get('page')) || 1;
 
   const createPageURL = (pageNumber: number | string) => {
+    // URLLsearchParams is a class that contains URL related things and methods to manipulae URL queries
     const params = new URLSearchParams(searchParams);
+    
     params.set('page', pageNumber.toString());
     return `${pathname}?${params.toString()}`;
   };
-  const allPages = generatePagination(currentPage, totalPages);
 
+  // Get pages numbers in an array
+  const allPages = generatePagination(currentPage, totalPages);
+  
   return (
     <>
       {/*  NOTE: Uncomment this code in Chapter 10 */}
@@ -33,6 +39,7 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
         />
 
         <div className="flex -space-x-px">
+          {/*  */}
           {allPages.map((page, index) => {
             let position: 'first' | 'last' | 'single' | 'middle' | undefined;
 
