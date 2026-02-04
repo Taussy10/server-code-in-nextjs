@@ -26,7 +26,6 @@ export default function NavLinks() {
   // return the current path: /dashboard
   // gonna use it for telling user that you are on this page: basically toggling so gonna use clsx library
   const pathname = usePathname()
-  // console.log("Pathname :", pathname);
 
   return (
     <>
@@ -43,7 +42,7 @@ export default function NavLinks() {
             <p className={
               // if pathname is truthy value actually it will return string and is always true
               // so, know the href value of this site then compare with pathname(that will return current pathname)
-              ` ${pathname === link.href ? 'text-blue-500 font-bold' : ' text-gray-300  font-semibold'} hidden md:block text-black`
+              ` ${pathname === link.href ? 'text-blue-500 font-bold' : '  font-semibold text-black'} hidden md:block `
 
 
             }>{link.name}</p>

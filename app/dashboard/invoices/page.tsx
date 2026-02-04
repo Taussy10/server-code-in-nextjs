@@ -7,10 +7,9 @@ import { InvoicesTableSkeleton } from '@/app/ui/skeleton';
 import { Suspense } from 'react';
 import { fetchInvoicesPages } from '@/app/lib/data';
 
-
 // You have to write props in curlies then write by color(:) write your types
 
-export default async function InvoicesPage({ searchParams }: {
+export default async function InvoicesPage({ searchParams, }: {
   searchParams: Promise<{
     // query is page the thing you search in input 
     query: string;

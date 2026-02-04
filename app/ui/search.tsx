@@ -1,11 +1,11 @@
 'use client';
 
-import { GlassesIcon } from 'lucide-react';
+import { Search, SearchIcon  } from 'lucide-react';
 import { useSearchParams, usePathname, useRouter } from 'next/navigation'
 // const { replace } = useRouter();
 import { useDebouncedCallback } from 'use-debounce'
 
-export default function Search({ placeholder }: { placeholder: string }) {
+export default function SearchPage({ placeholder }: { placeholder: string }) {
   // get the current path name
   const pathname = usePathname()
   const { replace } = useRouter();
@@ -90,7 +90,8 @@ export default function Search({ placeholder }: { placeholder: string }) {
 
         defaultValue={searchParams.get('query')?.toString()}
       />
-      <GlassesIcon className="absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
+      <Search className="absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
+      
     </div>
   );
 }

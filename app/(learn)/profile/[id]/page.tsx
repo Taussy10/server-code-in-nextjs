@@ -53,6 +53,8 @@ basically every page is diff entity jiska kisi se kuchh lena dena nahi hai ! but
 // have interaction also go with server side then if needed then go with client side
 
 // {params, searchParams}
+// here you should use server side params/searchParams not client side
+// but it's ok cause we are pratcing it client side for now
 const Id = () => {
   // intialize the hook
   // params are used for getting params out of URL 
@@ -66,7 +68,8 @@ const Id = () => {
 
 
   const searchParams = useSearchParams();
-
+ console.log("SEARCHPARAMS :", searchParams.get('name'));
+ 
   //  now get the queries
   const name = searchParams.get("name");
   const id = searchParams.get("userId");
